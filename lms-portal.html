@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Bharat LMS Processing Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo-container">
+      <div class="logo-icon">
+        <i data-lucide="database"></i>
+      </div>
+      <div class="logo-text">One Bharat LMS</div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Main Dashboard</span></a></li>
+      <li><a class="nav-item" data-view="queue"><i data-lucide="list-checks"></i><span>LMS Queue</span></a></li>
+      <li><a class="nav-item" data-view="profile"><i data-lucide="user-round-search"></i><span>Applicant Profile</span></a></li>
+      <li><a class="nav-item" data-view="reports"><i data-lucide="bar-chart-3"></i><span>Reports & Analytics</span></a></li>
+    </ul>
+
+    <div class="sidebar-footer-actions">
+      <a class="btn-secondary lms-back-link" href="index.html">
+        <i data-lucide="arrow-left"></i>
+        <span>Back to LOS Portal</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-title-section">
+        <h1 id="lms-view-title">Main Dashboard</h1>
+      </div>
+      <div class="system-stats">
+        <div class="stat-item" style="color: var(--success);">
+          <div class="stat-dot"></div>
+          <span class="stat-label">In LMS</span>
+          <span class="stat-val" id="lms-stat-total">0</span>
+        </div>
+        <div class="stat-item" style="color: var(--info);">
+          <div class="stat-dot"></div>
+          <span class="stat-label">Accounts Ready</span>
+          <span class="stat-val" id="lms-stat-ready">0</span>
+        </div>
+        <div class="stat-item" style="color: var(--warning);">
+          <div class="stat-dot"></div>
+          <span class="stat-label">Overdue</span>
+          <span class="stat-val" id="lms-stat-mandate">0</span>
+        </div>
+        <div class="stat-item" style="color: var(--primary);">
+          <div class="stat-dot"></div>
+          <span class="stat-label">Portfolio</span>
+          <span class="stat-val" id="lms-stat-portfolio">&#8377;0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="view-container active" id="view-dashboard">
+      <div class="reports-layout">
+        <div class="lms-kpi-grid">
+          <div class="metric-card-box lms-kpi-card">
+            <span>Total LMS Applications</span>
+            <strong id="dash-lms-total">0</strong>
+            <small>Loans pushed from LOS to LMS processing.</small>
+          </div>
+          <div class="metric-card-box lms-kpi-card">
+            <span>Repayment Setup</span>
+            <strong id="dash-lms-repayment">0</strong>
+            <small>Applicants with repayment schedule created.</small>
+          </div>
+          <div class="metric-card-box lms-kpi-card">
+            <span>Overdue Payments</span>
+            <strong id="dash-lms-nach">0</strong>
+            <small>EMIs currently marked as overdue.</small>
+          </div>
+          <div class="metric-card-box lms-kpi-card">
+            <span>Delayed Payments</span>
+            <strong id="dash-lms-active">0</strong>
+            <small>EMIs paid after the due date.</small>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header">
+            <div>
+              <h3>Recent LMS Applicants</h3>
+              <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Latest loans pushed into LMS processing</p>
+            </div>
+          </div>
+          <div class="reports-table-wrapper">
+            <table class="reports-table">
+              <thead>
+                <tr>
+                  <th>Applicant</th>
+                  <th>Product</th>
+                  <th>Amount</th>
+                  <th>LMS Stage</th>
+                  <th>Next Action</th>
+                </tr>
+              </thead>
+              <tbody id="lms-recent-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main class="view-container" id="view-queue">
+      <div class="reports-layout">
+        <div class="reports-filter-bar">
+          <div class="filter-group-row">
+            <div class="filter-item">
+              <label>Status</label>
+              <select id="lms-status-filter">
+                <option value="ALL">All LMS Status</option>
+                <option value="Account Setup">Account Setup</option>
+                <option value="Repayment Setup">Repayment Setup</option>
+                <option value="Mandate Pending">Mandate Pending</option>
+                <option value="EMI Pending">EMI Pending</option>
+                <option value="Servicing Active">Servicing Active</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>Loan Product</label>
+              <select id="lms-product-filter">
+                <option value="ALL">All Products</option>
+                <option value="Home Loan">Home Loan</option>
+                <option value="Personal Loan">Personal Loan</option>
+                <option value="Business Loan">Business Loan</option>
+                <option value="Gold Loan">Gold Loan</option>
+                <option value="Micro PL">Micro PL</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>Minimum Amount</label>
+              <select id="lms-amount-filter">
+                <option value="0">Show All</option>
+                <option value="500000">&#8377; 5,00,000</option>
+                <option value="1500000">&#8377; 15,00,000</option>
+                <option value="5000000">&#8377; 50,00,000</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>Credit Band</label>
+              <select id="lms-credit-filter">
+                <option value="ALL">All Scores</option>
+                <option value="750_PLUS">750+</option>
+                <option value="700_749">700 - 749</option>
+                <option value="600_699">600 - 699</option>
+                <option value="BELOW_600">Below 600</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>Search</label>
+              <input id="lms-search" type="text" placeholder="Search applicant or loan id">
+            </div>
+          </div>
+          <span style="font-size:12px; color:var(--text-secondary); font-weight:600;" id="lms-queue-count">0 applicants</span>
+        </div>
+        <div class="table-card">
+          <div class="reports-table-wrapper">
+            <table class="reports-table">
+              <thead>
+                <tr>
+                  <th>Applicant</th>
+                  <th>Loan Amount</th>
+                  <th>Credit Score</th>
+                  <th>EMI</th>
+                  <th>LMS Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="lms-queue-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main class="view-container" id="view-profile">
+      <div class="reports-layout profile-view-layout">
+        <div id="lms-profile-panel" class="application-profile-panel"></div>
+      </div>
+    </main>
+
+    <main class="view-container" id="view-reports">
+      <div class="reports-layout">
+        <div class="reports-filter-bar">
+          <div class="filter-group-row">
+            <div class="filter-item">
+              <label>Report Type</label>
+              <select id="lms-report-type">
+                <option value="summary">Portfolio Summary</option>
+                <option value="status">Status Distribution</option>
+                <option value="product">Product Portfolio</option>
+                <option value="emi">EMI Health</option>
+                <option value="payment">Payment Mode</option>
+                <option value="closure">Closure Summary</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>Loan Product</label>
+              <select id="lms-report-product">
+                <option value="ALL">All Products</option>
+                <option value="Home Loan">Home Loan</option>
+                <option value="Personal Loan">Personal Loan</option>
+                <option value="Business Loan">Business Loan</option>
+                <option value="Gold Loan">Gold Loan</option>
+                <option value="Micro PL">Micro PL</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>Status</label>
+              <select id="lms-report-status">
+                <option value="ALL">All Status</option>
+                <option value="Account Setup">Account Setup</option>
+                <option value="Repayment Setup">Repayment Setup</option>
+                <option value="Mandate Pending">Mandate Pending</option>
+                <option value="EMI Pending">EMI Pending</option>
+                <option value="Servicing Active">Servicing Active</option>
+                <option value="Close Loan">Closed</option>
+                <option value="Foreclose Loan">Foreclosed</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>Payment Mode</label>
+              <select id="lms-report-payment">
+                <option value="ALL">All Modes</option>
+                <option value="UPI AutoPay">UPI AutoPay</option>
+                <option value="Cash Collection">Cash Collection</option>
+                <option value="Cheque">Cheque</option>
+                <option value="Wallet">Wallet</option>
+                <option value="NEFT/RTGS">NEFT/RTGS</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>Minimum Amount</label>
+              <select id="lms-report-amount">
+                <option value="0">Show All</option>
+                <option value="500000">&#8377; 5,00,000</option>
+                <option value="1500000">&#8377; 15,00,000</option>
+                <option value="5000000">&#8377; 50,00,000</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label>Credit Band</label>
+              <select id="lms-report-credit">
+                <option value="ALL">All Scores</option>
+                <option value="750_PLUS">750+</option>
+                <option value="700_749">700 - 749</option>
+                <option value="600_699">600 - 699</option>
+                <option value="BELOW_600">Below 600</option>
+              </select>
+            </div>
+          </div>
+          <span style="font-size:12px; color:var(--text-secondary); font-weight:600;" id="lms-report-count">0 applicants</span>
+        </div>
+        <div id="lms-reports-container"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="lms-portal.js"></script>
+</body>
+</html>
